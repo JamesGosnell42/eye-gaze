@@ -17,7 +17,7 @@ while True:
         print("Wrong input, please use a number.")
 
 
-vid = cv2.VideoCapture('0')#opens your webcamera.
+vid = cv2.VideoCapture(0)  # opens your webcam (0 = first camera)
 
 
 while (True):
