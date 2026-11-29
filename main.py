@@ -40,8 +40,8 @@ while (True):
     screen_length_pixels = frame.shape[1]
     look_x_pixels = (look_x / screen_length) * screen_length_pixels
     look_y_pixels = (look_y / screen_height) * screen_height_pixels
-
-    cv2.circle(frame, center=(int(look_x_pixels), int(look_y_pixels)), radius=50, color=(0, 255, 0), thickness=2)
+    if look_x_pixels > 0 and look_x_pixels < screen_length_pixels and look_y_pixels > 0 and look_y_pixels < screen_height_pixels:
+        cv2.circle(frame, center=(int(look_x_pixels), int(look_y_pixels)), radius=50, color=(0, 255, 0), thickness=2)
     cv2.imshow('Frame', frame)
     
     key = cv2.waitKey(1) & 0xFF

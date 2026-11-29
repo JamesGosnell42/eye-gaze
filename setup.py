@@ -269,7 +269,7 @@ def main():
                 if debug:
                     cv2.drawContours(painting, [contour1], -1, (0, 255, 0), -1)
                     cv2.drawContours(painting, [contour2], -1, (0, 255, 0), -1)
-
+    
         min_distance = None
         if contour_pairs:
             # the best pair is the one with the lowest error
@@ -279,6 +279,7 @@ def main():
             min_distance = connections[0][2]
             previous_distance = min_distance
             distances.append(min_distance)
+            
         else:
             # lost the target, don't compare against a stale position
             previous_distance = None
@@ -297,7 +298,7 @@ def main():
 
         if out is not None:
             out.write(frame)
-
+        wait = 
         key = cv2.waitKey(1) & 0xFF
         if key == ord('q'):
             break

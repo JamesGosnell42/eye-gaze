@@ -25,7 +25,11 @@ def calculate_look_position(config, dist_marker_length, dist_marker_pixels, eye_
 
     #where in the frame the eye is located
     eye_x, eye_y = eye_center
-    eye_y = camera_Height - eye_y  # Adjust for camera height
+    eye_y = camera_Height + eye_y  # Adjust for camera height
+    #make x and y from pixels to centimeters
+    eye_x = eye_x * (dist_marker_length / dist_marker_pixels)
+    eye_y = eye_y * (dist_marker_length / dist_marker_pixels)
+
 
     #angle of gaze in degrees
     angle_x, angle_y = eye_angles

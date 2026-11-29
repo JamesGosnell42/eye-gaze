@@ -1,4 +1,4 @@
-focal length: 999.7875977925161
-Camera Height: 10.0
-Screen Height: 11.0
-Screen Length:12.0
+focal length:998.2205306069285
+Camera Height:1.0
+Screen Height:19.5
+Screen Length:35.5
