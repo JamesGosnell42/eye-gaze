@@ -311,7 +311,7 @@ def main():
         focal = focal_length(known_distance, real_width, np.median(distances))
         file_path = "config.txt"
         with open(file_path, 'w') as file:
-            file.write(f"focal lenth:{focal}\nCamera Height:{height_cam}\nScreen Height:{height}\nScreen Length:{length}")
+            file.write(f"focal length:{focal}\nCamera Height:{height_cam}\nScreen Height:{height}\nScreen Length:{length}")
         print(f"Focal Length: {focal}")
     else:
         print("No rectangle pair was detected, cannot compute the focal length.")
