@@ -39,7 +39,7 @@ EYE_RADIUS_MM = 10.5        # eyeball's center of rotation to the iris center (a
 EYE_CENTER_DEPTH_MM = 3.0   # how far that center sits behind the middle of the eye corners
 BLINK_RATIO = 0.12          # lid gap / eye width below this counts as a closed eye
 MAX_SIN = 0.95              # clamp so landmark noise can't give impossible angles
-EYE_GAIN = (1.0, 3.0)       # (sideways, up/down) multiplier on eye movement; tune up/down
+EYE_GAIN = (1.0, 3.5)       # (sideways, up/down) multiplier on eye movement; tune up/down
                             # until looking at the screen's bottom edge reaches the bottom
 
 # (outer corner, inner corner, upper lid, lower lid, first of 5 iris points: center + ring).
