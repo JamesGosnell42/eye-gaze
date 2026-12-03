@@ -22,12 +22,12 @@ while True:
         print("Wrong input, please use a number.")
 #40 -> 60 -> 17
 vid = cv2.VideoCapture("testvideos/nosetest2.mp4")  # opens your webcam (0 = first camera)
+config = ep.config_read('config.txt')
+
 
 fails = 0
 nose_length_pixels =0 
 while (True):
-    
-    config = ep.config_read('config.txt')
     ret, frame = vid.read()
     if not ret:
         print("Failed to grab frame")
