@@ -5,3 +5,4 @@ __pycache__/
 models/*.task
 outputs/
 data/
+*Zone.Identifier
