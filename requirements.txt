@@ -2,3 +2,4 @@ mediapipe==1.2.3
 opencv-contrib-python==5.0.0.93
 numpy==2.5.4
 pytest==9.2.0
+matplotlib==3.11.2

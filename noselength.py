@@ -17,6 +17,7 @@ Extra: measure_face(frame) also returns the iris diameter in pixels (a second
 distance cue; the human iris is ~1.17 cm wide). get_nose_length stays a single float.
 """
 
+import atexit
 import math
 
 import cv2
@@ -32,9 +33,25 @@ LEFT_IRIS_RING = (474, 475, 476, 477)   # subject's left eye;  pairs (474,476), 
 _detector = None
 
 
-def landmarks_3d(frame):
-    """Return a (478, 3) array (x*W, y*H, z*W) for the face closest to the image
-    center, or None if no face is found."""
+@atexit.register
+def close_detector():
+    """Close the face model before Python shuts down (otherwise MediaPipe prints an
+    error at exit). Safe to call more than once."""
+    global _detector
+    if _detector is not None:
+        try:
+            _detector.close()
+        except Exception:
+            pass
+        _detector = None
+
+
+def landmarks_3d(frame, previous=None):
+    """Return a (478, 3) array (x*W, y*H, z*W) for one face, or None if no face is found.
+
+    Which face: the one overlapping `previous` (the face returned for the last frame)
+    the most, so the same person is followed when several are in view (e.g. a parent
+    next to a child); otherwise the face closest to the image center."""
     import mediapipe as mp
 
     global _detector
@@ -45,7 +62,11 @@ def landmarks_3d(frame):
     result = _detector.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb))
     faces = [np.array([[p.x * w, p.y * h, p.z * w] for p in face], dtype=np.float64)
              for face in result.face_landmarks]
-    return select_face(faces, None, (w, h))
+    prev_box = None
+    if previous is not None:
+        prev_box = tuple(float(v) for v in (previous[:, 0].min(), previous[:, 1].min(),
+                                            previous[:, 0].max(), previous[:, 1].max()))
+    return select_face(faces, prev_box, (w, h))
 
 
 def nose_length_3d(pts):

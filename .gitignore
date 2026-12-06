@@ -6,3 +6,4 @@ models/*.task
 outputs/
 data/
 *Zone.Identifier
+sessions/

@@ -83,8 +83,9 @@ def test_nan_does_not_crash_main_math():
     """main.py passes the value to eyeposition.calculate_look_position; NaN must give a
     NaN look position (no circle drawn) instead of an exception."""
     ep = pytest.importorskip("eyeposition")
-    config = {"focal length": "998.2", "Camera Height": "1.0"}
-    x, y = ep.calculate_look_position(config, 5.0, float("nan"), (0.0, 0.0), (100, 100))
+    config = ep.config_read("config.txt")
+    x, y = ep.calculate_look_position(config, 5.0, float("nan"), (0.0, 0.0), (320, 240),
+                                      (640, 480))
     assert math.isnan(x) and math.isnan(y)
 
 
